@@ -1,8 +1,10 @@
 package com.educandoweb.workshorpcourse.config;
 
+import com.educandoweb.workshorpcourse.model.Category;
 import com.educandoweb.workshorpcourse.model.Order;
 import com.educandoweb.workshorpcourse.model.User;
 import com.educandoweb.workshorpcourse.model.enums.OrderStatus;
+import com.educandoweb.workshorpcourse.repository.CategoryRepository;
 import com.educandoweb.workshorpcourse.repository.OrderRepository;
 import com.educandoweb.workshorpcourse.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,15 +25,26 @@ public class TestConfig implements CommandLineRunner {
     @Autowired
     private OrderRepository orderRepository;
 
+    @Autowired
+    private CategoryRepository categoryRepository;
+
     @Override
     public void run(String... args) throws Exception {
 
+        Category cat1 = new Category(null, "Eletronics");
+        Category cat2 = new Category(null, "Books");
+        Category cat3 = new Category(null, "Computers");
+
+        categoryRepository.saveAll(Arrays.asList(cat1, cat2, cat3));
+
         User u1 = new User(null, "Maria Brown", "maria@gmail.com", "988888", "123456");
         User u2 = new User(null, "Alex Green", "alex@gmail.com", "977777", "123456");
+        User u3 = new User(null, "Luis Faria", "luisfaria@gmail.com", "97887", "123456");
 
         Order o1 = new Order(null, Instant.parse("2019-06-20T19:53:07Z"), OrderStatus.PAID, u1);
         Order o2 = new Order(null, Instant.parse("2019-07-21T03:52:10Z"), OrderStatus.DELIVERED, u2);
-        Order o3 = new Order(null, Instant.parse("2019-07-22T15:34:22Z"),OrderStatus.WAITING_PAYMENT, u1);
+        Order o3 = new Order(null, Instant.parse("2019-07-22T15:34:22Z"),OrderStatus.WAITING_PAYMENT, u3);
+
 
         userRepository.saveAll(Arrays.asList(u1,u2));
         orderRepository.saveAll(Arrays.asList(o1, o2, o3));
