@@ -1,14 +1,8 @@
 package com.educandoweb.workshorpcourse.config;
 
-import com.educandoweb.workshorpcourse.model.Category;
-import com.educandoweb.workshorpcourse.model.Order;
-import com.educandoweb.workshorpcourse.model.Product;
-import com.educandoweb.workshorpcourse.model.User;
+import com.educandoweb.workshorpcourse.model.*;
 import com.educandoweb.workshorpcourse.model.enums.OrderStatus;
-import com.educandoweb.workshorpcourse.repository.CategoryRepository;
-import com.educandoweb.workshorpcourse.repository.OrderRepository;
-import com.educandoweb.workshorpcourse.repository.ProductRepository;
-import com.educandoweb.workshorpcourse.repository.UserRepository;
+import com.educandoweb.workshorpcourse.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
@@ -33,6 +27,9 @@ public class TestConfig implements CommandLineRunner {
     @Autowired
     private ProductRepository productRepository;
 
+    @Autowired
+    private OrderItemRepository orderItemRepository;
+
     @Override
     public void run(String... args) throws Exception {
 
@@ -54,11 +51,13 @@ public class TestConfig implements CommandLineRunner {
         User u2 = new User(null, "Alex Green", "alex@gmail.com", "977777", "123456");
         User u3 = new User(null, "Luis Faria", "luisfaria@gmail.com", "97887", "123456");
 
-        userRepository.saveAll(Arrays.asList(u1,u2));
+        userRepository.saveAll(Arrays.asList(u1,u2, u3));
 
         Order o1 = new Order(null, Instant.parse("2019-06-20T19:53:07Z"), OrderStatus.PAID, u1);
         Order o2 = new Order(null, Instant.parse("2019-07-21T03:52:10Z"), OrderStatus.DELIVERED, u2);
         Order o3 = new Order(null, Instant.parse("2019-07-22T15:34:22Z"),OrderStatus.WAITING_PAYMENT, u3);
+
+        orderRepository.saveAll(Arrays.asList(o1, o2, o3));
 
         p1.getCategories().add(cat2);
         p2.getCategories().add(cat1);
@@ -68,7 +67,12 @@ public class TestConfig implements CommandLineRunner {
 
         productRepository.saveAll(Arrays.asList(p1, p2, p3, p4, p5));
 
+        OrderItem oi1 = new OrderItem(o1, p1, 2, p1.getPrice());
+        OrderItem oi2 = new OrderItem(o1, p3, 1, p3.getPrice());
+        OrderItem oi3 = new OrderItem(o2, p3, 2, p3.getPrice());
+        OrderItem oi4 = new OrderItem(o3, p5, 2, p5.getPrice());
 
-        orderRepository.saveAll(Arrays.asList(o1, o2, o3));
+        orderItemRepository.saveAll(Arrays.asList(oi1, oi2, oi3, oi4));
+
     }
 }
